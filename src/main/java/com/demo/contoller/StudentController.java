@@ -1,6 +1,9 @@
 package com.demo.contoller;
 
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -154,10 +157,23 @@ public class StudentController {
 	 * 
 	 */
 
-	//localhost:9200/22/rrr
+	// localhost:9200/22/rrr
 	@GetMapping("/22/{value}")
 	public List<Student> findByAny(@PathVariable String value) {
 		return ss.findByAny(value);
+	}
+
+	//localhost:9200/23/solapur/90.6/10/15
+	@GetMapping("/23/{city}/{percentage}/{low}/{high}")
+	public Map<String, Collection> display(@PathVariable String city, @PathVariable double percentage,
+			@PathVariable int low, @PathVariable int high) {
+		Map<String, Collection> map = new HashMap<>();
+		map.put("city", ss.findByCity(city));
+		map.put("percentage", ss.findByPercentage(percentage));
+		map.put("findByIdBetween", ss.findByNotIdBetween(low, high));
+
+		return map;
+
 	}
 
 }

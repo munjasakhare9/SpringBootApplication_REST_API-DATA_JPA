@@ -67,4 +67,5 @@ public interface StudentDAO extends JpaRepository<Student, Integer> {
 
 	@Query(value = "SELECT id, name, city, percentage FROM student WHERE CAST(id AS CHAR) LIKE CONCAT('%', ?1, '%') OR name LIKE CONCAT('%', ?1, '%') OR city LIKE CONCAT('%', ?1, '%') OR CAST(percentage AS CHAR) LIKE CONCAT('%', ?1, '%')", nativeQuery = true)
 	public List<Student> findByAny(String value);
+	
 }
